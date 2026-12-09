@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework><OutputType>WinExe</OutputType>
+    <AssemblyName>Daywalker.ColorStudio</AssemblyName><RootNamespace>OpenDcs</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Version>0.9.0</Version><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Product>Daywalker Color Studio</Product><Title>Daywalker Color Studio</Title>
+    <Description>Daywalker drawing color tools for Tekla Structures 2026</Description>
+    <Company>Daywalker</Company><ApplicationIcon>Assets/Daywalker.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Tekla.Structures.Drawing" Version="2026.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <Reference Include="PresentationFramework" /><Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" /><Reference Include="System.Xaml" />
+    <Reference Include="System.Drawing" /><Reference Include="System.Windows.Forms" />
+    <EmbeddedResource Include="UI/MainWindow.xaml" LogicalName="OpenDcs.UI.MainWindow.xaml" />
+    <!-- GaToolsWindow.xaml is generated from GaToolsWindow.template.xaml + the theme in MainWindow.xaml (UI/make_ga_xaml.py). -->
+    <EmbeddedResource Include="UI/GaToolsWindow.xaml" LogicalName="OpenDcs.UI.GaToolsWindow.xaml" />
+    <EmbeddedResource Include="UI/Theme.xaml" LogicalName="OpenDcs.UI.Theme.xaml" />
+    <Compile Remove="UiKit/**" />
+    <EmbeddedResource Include="Assets/DaywalkerLogo.png" LogicalName="Daywalker.Brand.Logo.png" />
+    <EmbeddedResource Include="Assets/DaywalkerIcon.png" LogicalName="Daywalker.Brand.Icon.png" />
+    <EmbeddedResource Include="Assets/IconA.png" LogicalName="Daywalker.Icon.A.png" />
+    <EmbeddedResource Include="Assets/IconB.png" LogicalName="Daywalker.Icon.B.png" />
+    <EmbeddedResource Include="Assets/IconC.png" LogicalName="Daywalker.Icon.C.png" />
+  </ItemGroup>
+</Project>

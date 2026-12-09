@@ -1,0 +1,36 @@
+<!-- Application-wide theme pieces for things that live outside a window's visual tree:
+     right-click menus, tooltips and popups. Theme.cs swaps the brushes when Dark mode changes. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PopupBg" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="PopupFg" Color="#0E1621"/>
+  <SolidColorBrush x:Key="PopupBorder" Color="#C9D2DC"/>
+  <SolidColorBrush x:Key="KeyBg" Color="#EEF1F5"/>
+  <SolidColorBrush x:Key="KeyBorder" Color="#AEB9C5"/>
+  <SolidColorBrush x:Key="MenuHover" Color="#DCE9FC"/>
+  <Style TargetType="ContextMenu">
+    <Setter Property="Background" Value="{DynamicResource PopupBg}"/><Setter Property="Foreground" Value="{DynamicResource PopupFg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PopupBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="4"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+      <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+      </Border>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="MenuItem">
+    <Setter Property="Foreground" Value="{DynamicResource PopupFg}"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+      <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Padding="12,6,24,6">
+        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHover}"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Margin="8,4" Background="{DynamicResource PopupBorder}"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource PopupBg}"/><Setter Property="Foreground" Value="{DynamicResource PopupFg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PopupBorder}"/><Setter Property="Padding" Value="8,5"/>
+  </Style>
+</ResourceDictionary>

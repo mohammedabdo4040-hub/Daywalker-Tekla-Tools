@@ -1,0 +1,7 @@
+*.tsep
+.build-inputs/
+bin/
+obj/
+app/
+dist/
+__pycache__/

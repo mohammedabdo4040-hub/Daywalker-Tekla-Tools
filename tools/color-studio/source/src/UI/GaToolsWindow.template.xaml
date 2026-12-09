@@ -1,0 +1,361 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:OpenDcs.UI;assembly=Daywalker.ColorStudio"
+        xmlns:dw="clr-namespace:Daywalker.UiKit;assembly=Daywalker.UiKit"
+        Title="Daywalker GA Studio" Width="1440" Height="860" MinWidth="1220" MinHeight="700"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="True" FontFamily="Segoe UI" FontSize="12"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+  <!-- GENERATED at build time from GaToolsWindow.template.xaml: the theme block below is copied
+       from MainWindow.xaml so both windows always share one look (light + dark). -->
+  <!--THEME:STYLE-->
+  <!--THEME:RESOURCES-->
+
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Border Grid.Row="0" Background="#0B1F2A">
+      <Grid Margin="16,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border Background="White" CornerRadius="8" Padding="8,3" VerticalAlignment="Center" BorderBrush="#2C4B5C" BorderThickness="1" Margin="0,0,14,0">
+          <Image x:Name="GaLogo" Height="38" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="GA Studio" FontSize="18" FontWeight="SemiBold" Foreground="#F4F8FB"/>
+            <Border Background="#16313F" CornerRadius="4" Padding="6,1" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="ERECTION DRAWINGS" FontSize="9" FontWeight="SemiBold" Foreground="#8FB6CC"/></Border>
+          </StackPanel>
+          <TextBlock Text="Marks, hidden parts and exclusions for the open GA drawing" Foreground="#8FAEC0" FontSize="11" Margin="0,2,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0">
+          <CheckBox x:Name="GaDark" Visibility="Collapsed" Style="{StaticResource Switch}" Margin="0" IsChecked="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window},Mode=TwoWay}" ToolTip="Dark mode"/>
+        </StackPanel>
+        <Border Grid.Column="3" Background="#13303D" CornerRadius="14" Padding="10,5" VerticalAlignment="Center" MaxWidth="420">
+          <TextBlock x:Name="DrawingLabel" Text="No drawing read yet" Foreground="#D3E4EE" FontSize="11" TextTrimming="CharacterEllipsis"/>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid x:Name="Editor" Grid.Row="1" Margin="14,12,14,12">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="560"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+      <!-- Read bar: everything for reading the drawing on one line -->
+      <Border Grid.Row="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Padding="14,8" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="150"/><ColumnDefinition Width="10"/><ColumnDefinition Width="270"/><ColumnDefinition Width="10"/><ColumnDefinition Width="160"/><ColumnDefinition Width="10"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="14"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0"><Border Style="{StaticResource StepNo}"><TextBlock Text="1" Style="{StaticResource StepNoText}"/></Border><TextBlock Text="Read" Style="{StaticResource StepTitle}"/></StackPanel>
+          <StackPanel Grid.Column="1"><TextBlock Text="Views" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="ViewScope" SelectedIndex="0" ToolTip="Selected views: select view frames (or any object inside the views) in Tekla first"><ComboBoxItem Content="All views"/><ComboBoxItem Content="Selected views"/></ComboBox></StackPanel>
+          <StackPanel Grid.Column="3"><TextBlock Text="Read" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="ReadScope" SelectedIndex="0" ToolTip="Assemblies: one row per assembly (its main part); single plates, stiffeners and other secondary parts are not listed or marked. All parts: every part."><ComboBoxItem Content="Assemblies only (main parts, no loose plates)"/><ComboBoxItem Content="All parts (single parts too)"/></ComboBox></StackPanel>
+          <StackPanel Grid.Column="5"><TextBlock Text="Group by" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="GroupBy" SelectedIndex="2"><ComboBoxItem Content="Profile"/><ComboBoxItem Content="Name"/><ComboBoxItem Content="Assembly position"/><ComboBoxItem Content="Part position"/><ComboBoxItem Content="Class"/><ComboBoxItem Content="Material"/></ComboBox></StackPanel>
+          <StackPanel Grid.Column="7"><TextBlock Text="Behind %" Style="{StaticResource Label}"/>
+            <TextBox x:Name="Coverage" Text="92" Width="58" HorizontalContentAlignment="Right" ToolTip="A part counts as Behind when this share of it is covered by parts entirely in front of it"/></StackPanel>
+          <Button x:Name="ReadDrawing" Grid.Column="9" Content="Read open drawing" Style="{StaticResource Primary}" Padding="18,8" VerticalAlignment="Bottom"/>
+          <Button x:Name="UndoGa" Grid.Column="11" Content="Undo GA changes" Style="{StaticResource Danger}" VerticalAlignment="Bottom" ToolTip="Shows parts hidden by GA Tools, restores center/reference lines and deletes marks created by GA Tools in the open drawing. Changes are committed to the open drawing; save it in Tekla when you are happy."/>
+        </Grid>
+      </Border>
+
+      <!-- Tools -->
+      <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}">
+          <TabControl x:Name="ToolTabs" Margin="12,10,12,12">
+
+            <TabItem Header="Clean-up"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Acts on the ticked rows (Include column)." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <CheckBox x:Name="HideBehind" Content="Hide parts behind other parts" IsChecked="True"/>
+              <CheckBox x:Name="HideCut" Content="Hide parts cut by the view depth" ToolTip="e.g. columns passing through a plan view"/>
+              <CheckBox x:Name="HideOutside" Content="Hide parts outside the view box" IsChecked="True"/>
+              <CheckBox x:Name="HideExcluded" Content="Hide excluded parts"/>
+              <CheckBox x:Name="CenterOff" Content="Switch off part center lines"/>
+              <CheckBox x:Name="ReferenceOff" Content="Switch off reference lines"/>
+              <Button x:Name="ApplyVisibility" Content="Apply to drawing" Margin="0,4,0,0" Style="{StaticResource Soft}"/>
+            </StackPanel></ScrollViewer></TabItem>
+
+            <TabItem Header="Marks"><DockPanel LastChildFill="True">
+              <StackPanel DockPanel.Dock="Bottom" Margin="0,8,6,0">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Button x:Name="CreateMarks" Content="Create marks" Style="{StaticResource Primary}" Padding="12,8" Margin="0" ToolTip="One mark per visible assembly (or part) per view, at the middle of the member"/>
+                  <Button x:Name="RestyleMarks" Grid.Column="2" Content="Restyle existing" Style="{StaticResource Soft}" Margin="0" ToolTip="Applies the text and style above to marks already in the drawing for the ticked rows"/>
+                  <CheckBox x:Name="RestyleMove" Grid.Column="3" Content="+ move" Margin="6,0,0,0" VerticalAlignment="Center" ToolTip="Also move them with the placement above"/>
+                </Grid>
+              </StackPanel>
+              <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Mark text" Style="{StaticResource Label}"/>
+              <ComboBox x:Name="MarkContent" SelectedIndex="0" ToolTip="With 'One mark per assembly' the profile is the main part's profile"><ComboBoxItem Content="Assembly + main profile   C19 (400*800)"/><ComboBoxItem Content="Assembly over profile (2 lines)"/><ComboBoxItem Content="Assembly mark only"/><ComboBoxItem Content="From the properties file"/></ComboBox>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Properties file" Style="{StaticResource Label}"/><TextBox x:Name="MarkFile" Text="standard" ToolTip="Part mark properties file saved in Tekla: the starting look. standard = Tekla default."/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Existing marks" Style="{StaticResource Label}"/><ComboBox x:Name="ExistingPolicy" SelectedIndex="0"><ComboBoxItem Content="Keep"/><ComboBoxItem Content="Replace"/></ComboBox></StackPanel>
+              </Grid>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Direction" Style="{StaticResource Label}"/><ComboBox x:Name="Direction" SelectedIndex="0" ToolTip="Which way the mark text runs"><ComboBoxItem Content="Along member"/><ComboBoxItem Content="Horizontal"/><ComboBoxItem Content="Vertical"/><ComboBoxItem Content="Custom angle"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Angle (°)" Style="{StaticResource Label}"/><TextBox x:Name="DirAngle" Text="0" ToolTip="Used with Direction = Custom angle"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Text="Position" Style="{StaticResource Label}"/><ComboBox x:Name="Side" SelectedIndex="0"><ComboBoxItem Content="On the part"/><ComboBoxItem Content="Above / left"/><ComboBoxItem Content="Below / right"/></ComboBox></StackPanel>
+              </Grid>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Along the member" Style="{StaticResource Label}"/><ComboBox x:Name="AlongPos" SelectedIndex="2" ToolTip="Measured from the lower / left end of each member"><ComboBoxItem Content="Near start (15%)"/><ComboBoxItem Content="One third"/><ComboBoxItem Content="Middle"/><ComboBoxItem Content="Two thirds"/><ComboBoxItem Content="Near end (85%)"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Offset (mm)" Style="{StaticResource Label}"/><TextBox x:Name="MarkOffset" Text="8" ToolTip="Side offset / leader length on paper"/></StackPanel>
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,8,0,0">
+                <CheckBox x:Name="MainOnly" Content="1 mark per assembly" IsChecked="True" Margin="0,2" ToolTip="On the main part of each assembly. Off: one mark on every visible part"/>
+                <CheckBox x:Name="SkipPlates" Content="Skip plates / short" IsChecked="True" Margin="0,2" ToolTip="No mark on loose plates (PL, FL…) or members shorter than 10 mm on paper"/>
+                <CheckBox x:Name="DeleteHiddenMarks" Content="Clear hidden-part marks" IsChecked="True" Margin="0,2" ToolTip="Remove marks from hidden / excluded parts"/>
+                <CheckBox x:Name="AvoidOverlaps" Content="Spread overlaps" IsChecked="True" Margin="0,2" ToolTip="Slides a mark along its member first; if there is no room, moves it to the side with a leader"/>
+                <CheckBox x:Name="StaggerMarks" Content="Stagger neighbours" IsChecked="True" Margin="0,2" ToolTip="Parallel members next to each other get their marks shifted alternately along the member (and to alternate sides)"/>
+                <CheckBox x:Name="LeaderLine" Content="Leader line" Margin="0,2" ToolTip="Mark beside the member with a leader line to it"/>
+              </UniformGrid>
+              <CheckBox x:Name="StyleEnabled" Content="STYLE   ((keep) / 0 = from properties file)" IsChecked="True" FontSize="11" Margin="0,10,0,0" ToolTip="Off: the properties file alone decides size, font and frame"/>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Height (mm)" Style="{StaticResource Label}"/><TextBox x:Name="TextHeight" Text="3.5"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Font" Style="{StaticResource Label}"/><TextBox x:Name="FontName" Text="Arial"/></StackPanel>
+                <CheckBox x:Name="BoldText" Grid.Column="4" Content="Bold" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+              </Grid>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Text color" Style="{StaticResource Label}"/><ComboBox x:Name="TextColor"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Frame" Style="{StaticResource Label}"/><ComboBox x:Name="FrameType"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Text="Frame color" Style="{StaticResource Label}"/><ComboBox x:Name="FrameColor"/></StackPanel>
+              </Grid>
+              </StackPanel></ScrollViewer>
+            </DockPanel></TabItem>
+
+            <TabItem Header="Rules"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="A rule per member type overrides the Marks settings (first match wins). Saved in presets and used by Batch." Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="6"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Match" Style="{StaticResource Label}"/><ComboBox x:Name="RuleField" SelectedIndex="0"><ComboBoxItem Content="Any field"/><ComboBoxItem Content="Profile"/><ComboBoxItem Content="Name"/><ComboBoxItem Content="Class"/><ComboBoxItem Content="Material"/><ComboBoxItem Content="Assembly"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Pattern  (* and ?)" Style="{StaticResource Label}"/><TextBox x:Name="RulePattern" ToolTip="e.g. B*  C*  IPE*  HEA*  *RAFTER*  L*"/></StackPanel>
+              </Grid>
+              <CheckBox x:Name="RuleSkip" Content="No mark for these members" Margin="0,8,0,0"/>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Text" Style="{StaticResource Label}"/><ComboBox x:Name="RuleText" SelectedIndex="0"><ComboBoxItem Content="(general)"/><ComboBoxItem Content="Mark + profile"/><ComboBoxItem Content="2 lines"/><ComboBoxItem Content="Mark only"/><ComboBoxItem Content="File text"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Height (mm)" Style="{StaticResource Label}"/><TextBox x:Name="RuleHeight" ToolTip="Empty = general setting"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Text="Frame" Style="{StaticResource Label}"/><ComboBox x:Name="RuleFrame"/></StackPanel>
+              </Grid>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Direction" Style="{StaticResource Label}"/><ComboBox x:Name="RuleDir" SelectedIndex="0"><ComboBoxItem Content="(general)"/><ComboBoxItem Content="Along member"/><ComboBoxItem Content="Horizontal"/><ComboBoxItem Content="Vertical"/><ComboBoxItem Content="Custom angle"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Angle (°)" Style="{StaticResource Label}"/><TextBox x:Name="RuleAngle"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Text="Along" Style="{StaticResource Label}"/><ComboBox x:Name="RuleAlong" SelectedIndex="0"><ComboBoxItem Content="(general)"/><ComboBoxItem Content="15%"/><ComboBoxItem Content="1/3"/><ComboBoxItem Content="Middle"/><ComboBoxItem Content="2/3"/><ComboBoxItem Content="85%"/></ComboBox></StackPanel>
+              </Grid>
+              <Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Position" Style="{StaticResource Label}"/><ComboBox x:Name="RuleSide" SelectedIndex="0"><ComboBoxItem Content="(general)"/><ComboBoxItem Content="On the part"/><ComboBoxItem Content="Above / left"/><ComboBoxItem Content="Below / right"/></ComboBox></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Leader" Style="{StaticResource Label}"/><ComboBox x:Name="RuleLeader" SelectedIndex="0"><ComboBoxItem Content="(general)"/><ComboBoxItem Content="With leader"/><ComboBoxItem Content="No leader"/></ComboBox></StackPanel>
+              </Grid>
+              <WrapPanel Margin="0,8,0,0">
+                <Button x:Name="RuleAdd" Content="Add rule" Style="{StaticResource Soft}" Margin="0,0,6,4"/>
+                <Button x:Name="RuleUpdate" Content="Update selected" Margin="0,0,6,4"/>
+                <Button x:Name="RuleRemove" Content="Remove" Margin="0,0,6,4"/>
+                <Button x:Name="RuleUp" Content="↑" Margin="0,0,6,4" ToolTip="Earlier = wins first"/>
+                <Button x:Name="RuleDown" Content="↓" Margin="0,0,6,4"/>
+              </WrapPanel>
+              <ListBox x:Name="RuleList" Height="150" Margin="0,4,0,0"/>
+            </StackPanel></ScrollViewer></TabItem>
+
+            <TabItem Header="Arrange"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Select marks in the Tekla drawing, then press an action. Works on any marks (also ones placed by hand)." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <TextBlock Text="LINE UP" FontSize="10" FontWeight="SemiBold" Opacity="0.75" Margin="0,0,0,4"/>
+              <UniformGrid Columns="3">
+                <Button x:Name="ArrRow" Content="In one row" Margin="0,0,4,4" ToolTip="Same height (average)"/>
+                <Button x:Name="ArrCol" Content="In one column" Margin="0,0,4,4" ToolTip="Same horizontal position (average)"/>
+                <Button x:Name="ArrDist" Content="Spread evenly" Margin="0,0,4,4" ToolTip="Equal spacing between the outer two"/>
+              </UniformGrid>
+              <TextBlock Text="DIRECTION" FontSize="10" FontWeight="SemiBold" Opacity="0.75" Margin="0,8,0,4"/>
+              <UniformGrid Columns="3">
+                <Button x:Name="ArrMember" Content="Along member" Margin="0,0,4,4"/>
+                <Button x:Name="ArrHoriz" Content="Horizontal" Margin="0,0,4,4"/>
+                <Button x:Name="ArrVert" Content="Vertical" Margin="0,0,4,4"/>
+              </UniformGrid>
+              <TextBlock Text="NUDGE" FontSize="10" FontWeight="SemiBold" Opacity="0.75" Margin="0,8,0,4"/>
+              <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="60"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Step on paper" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0"/>
+                <TextBox x:Name="ArrStep" Grid.Column="1" Text="3"/><TextBlock Grid.Column="2" Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" Opacity="0.7"/>
+              </Grid>
+              <UniformGrid Columns="2">
+                <Button x:Name="ArrAlongMinus" Content="◀ Along member" Margin="0,0,4,4"/>
+                <Button x:Name="ArrAlongPlus" Content="Along member ▶" Margin="0,0,4,4"/>
+                <Button x:Name="ArrSidePlus" Content="▲ Away (above / left)" Margin="0,0,4,4"/>
+                <Button x:Name="ArrSideMinus" Content="▼ Away (below / right)" Margin="0,0,4,4"/>
+              </UniformGrid>
+              <TextBlock Text="Nudge and Along member need Read open drawing first. Undo with Tekla's undo." Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+            </StackPanel></ScrollViewer></TabItem>
+
+            <TabItem Header="Levels"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Top-of-steel text along each beam lying in the view (from Tekla TOP_LEVEL)." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Prefix" Style="{StaticResource Label}"/><TextBox x:Name="LevelPrefix" Text="TOS "/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Text height (mm)" Style="{StaticResource Label}"/><TextBox x:Name="LevelHeight" Text="2.5"/></StackPanel>
+              </Grid>
+              <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Distance from beam (mm)" Style="{StaticResource Label}"/><TextBox x:Name="LevelOffset" Text="3"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Skip shorter than (mm)" Style="{StaticResource Label}"/><TextBox x:Name="LevelMinLength" Text="15"/></StackPanel>
+              </Grid>
+              <CheckBox x:Name="LevelMainOnly" Content="Main parts only" IsChecked="True" Margin="0,10,0,8"/>
+              <CheckBox x:Name="LevelOnce" Content="Only once per level in each view"/>
+              <Button x:Name="AddLevels" Content="Add level texts" Style="{StaticResource Primary}" Padding="12,8" Margin="0,4,0,0"/>
+              <Border Style="{StaticResource Rule}" Margin="-16,16,-16,14"/>
+              <TextBlock Text="MARK TABLE" FontSize="10" FontWeight="SemiBold" Opacity="0.75" Margin="0,0,0,6"/>
+              <TextBlock Text="List of the visible assemblies: mark, profile, quantity, weight. You pick its top-left corner." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel><TextBlock Text="Title" Style="{StaticResource Label}"/><TextBox x:Name="TableTitle" Text="ERECTION MARKS"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Text (mm)" Style="{StaticResource Label}"/><TextBox x:Name="TableHeight" Text="2.5"/></StackPanel>
+              </Grid>
+              <CheckBox x:Name="TableMainOnly" Content="Main parts only" IsChecked="True" Margin="0,10,0,8"/>
+              <Button x:Name="AddTable" Content="Place mark table…" Style="{StaticResource Soft}"/>
+            </StackPanel></ScrollViewer></TabItem>
+
+            <TabItem Header="Check"><Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <StackPanel>
+                <TextBlock Text="Before issuing: parts without marks, double marks, marks on hidden or excluded parts, unnumbered assemblies." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+                <Button x:Name="RunCheck" Content="Check drawing" Style="{StaticResource Primary}" Padding="12,8"/>
+                <TextBlock x:Name="CheckSummary" Text="" Style="{StaticResource Hint}" Margin="0,8,0,6"/>
+              </StackPanel>
+              <ListBox x:Name="IssueList" Grid.Row="1" DisplayMemberPath="Line" SelectionMode="Extended" MinHeight="120" BorderThickness="1">
+                <ListBox.Style><Style TargetType="ListBox"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#AEB9C5"/><Setter Property="Foreground" Value="#0E1621"/>
+                  <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="BorderBrush" Value="#405264"/><Setter Property="Foreground" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style></ListBox.Style>
+              </ListBox>
+              <Button x:Name="SelectIssue" Grid.Row="2" Content="Select these parts in the drawing" Margin="0,8,0,0"/>
+            </Grid></TabItem>
+
+            <TabItem Header="Batch"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Saved settings (all tabs) per model, e.g. Plan, Elevation." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <TextBlock Text="Preset" Style="{StaticResource Label}"/>
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="PresetList"/>
+                <Button x:Name="LoadPreset" Grid.Column="1" Content="Load" Margin="6,0,0,0"/>
+              </Grid>
+              <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="PresetName" Text="Plan" ToolTip="Name for saving the current settings"/>
+                <Button x:Name="SavePreset" Grid.Column="1" Content="Save" Margin="6,0,0,0"/>
+              </Grid>
+              <Border Style="{StaticResource Rule}" Margin="-16,16,-16,14"/>
+              <TextBlock Text="RUN ON MANY DRAWINGS" FontSize="10" FontWeight="SemiBold" Opacity="0.75" Margin="0,0,0,6"/>
+              <TextBlock Text="Tick the GA drawings below (or select them in Document Manager). Each one is opened in the background without showing it, processed with the settings in these tabs, saved and closed. Exclusions still apply." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Button x:Name="ListDrawings" Content="List GA drawings" Margin="0"/>
+                <Button x:Name="DrawingsAll" Grid.Column="1" Content="All" Margin="6,0,0,0"/>
+                <Button x:Name="DrawingsNone" Grid.Column="2" Content="None" Margin="6,0,0,0"/>
+              </Grid>
+              <TextBox x:Name="DrawingFilter" ToolTip="Filter the list by mark or name" Margin="0,0,0,6"/>
+              <ListBox x:Name="DrawingList" Height="140" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate><DataTemplate><CheckBox IsChecked="{Binding Include, Mode=TwoWay}" Content="{Binding Label}" Margin="0,1"/></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="DrawingCount" Text="" Style="{StaticResource Hint}" Margin="0,4,0,6"/>
+              <CheckBox x:Name="BatchCleanup" Content="Clean-up" IsChecked="True"/>
+              <CheckBox x:Name="BatchMarks" Content="Marks" IsChecked="True"/>
+              <CheckBox x:Name="BatchLevels" Content="Level texts"/>
+              <CheckBox x:Name="BatchRestyle" Content="Restyle existing marks (text, style, rules, position)"/>
+              <Button x:Name="RunBatch" Content="Run on ticked drawings" Style="{StaticResource Primary}" Padding="12,8" Margin="0,4,0,0"/>
+            </StackPanel></ScrollViewer></TabItem>
+
+            <TabItem Header="Exclusions"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,6,0">
+            <TextBlock Text="Parts matching a rule (e.g. anchor bolts D20) are never colored, marked or hidden. Saved with the model." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+              <ListBox x:Name="ExclusionList" Height="96" BorderThickness="1" Margin="0,0,0,6">
+                <ListBox.Style><Style TargetType="ListBox"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#AEB9C5"/><Setter Property="Foreground" Value="#0E1621"/>
+                  <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="BorderBrush" Value="#405264"/><Setter Property="Foreground" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style></ListBox.Style>
+              </ListBox>
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="98"/><ColumnDefinition Width="6"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="ExclusionField" SelectedIndex="0"><ComboBoxItem Content="Any field"/><ComboBoxItem Content="Profile"/><ComboBoxItem Content="Name"/><ComboBoxItem Content="Class"/><ComboBoxItem Content="Material"/><ComboBoxItem Content="Assembly"/></ComboBox>
+                <TextBox x:Name="ExclusionPattern" Grid.Column="2" ToolTip="Wildcards: * and ?   Examples: D20   *ANCHOR*   M24*"/>
+                <Button x:Name="AddExclusion" Grid.Column="3" Content="Add" Margin="6,0,0,0"/>
+              </Grid>
+              <UniformGrid Columns="2" Margin="0,6,0,0">
+                <Button x:Name="ExcludeRows" Content="Exclude selected rows" Padding="4,6" Margin="0,0,3,0" ToolTip="Adds a rule for each selected table row, using the current Group by field"/>
+                <Button x:Name="RemoveExclusion" Content="Remove rule" Padding="4,6" Margin="3,0,0,0" Style="{StaticResource Danger}"/>
+              </UniformGrid>
+
+            </StackPanel></ScrollViewer></TabItem>
+          </TabControl>
+      </Border>
+
+      <!-- Table -->
+      <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Grid Margin="16,14,16,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="Parts in drawing" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <Border Style="{StaticResource Pill}" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock x:Name="Summary" Text="Read a drawing to start" FontSize="11"/></Border>
+            </StackPanel>
+            <Grid Grid.Column="1" Width="200">
+              <TextBox x:Name="Filter" Padding="26,4,8,4" ToolTip="Filter rows by assembly, profile or name (e.g. IPE, HEA, RAFTER, B1). Several words separated by commas = any of them."/>
+              <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#56636F" Margin="9,0,0,1" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+          </Grid>
+          <Border Grid.Row="1" Style="{StaticResource Panel}" BorderThickness="0,1,0,1" Padding="16,8">
+            <WrapPanel>
+              <TextBlock Text="Rows:" FontSize="11" Opacity="0.75" VerticalAlignment="Center" Margin="0,0,8,4"/>
+              <Button x:Name="IncludeAll" Content="Tick all" Style="{StaticResource Quiet}" Margin="0,0,2,4"/>
+              <Button x:Name="IncludeNone" Content="Untick all" Style="{StaticResource Quiet}" Margin="0,0,2,4"/>
+              <Button x:Name="IncludeSelected" Content="Tick only selected" Style="{StaticResource Quiet}" Margin="0,0,10,4" ToolTip="E.g. select IPE300 and tick only it, then Create marks for IPE300 alone"/>
+              <Button x:Name="IncludeFiltered" Content="Tick only filtered" Style="{StaticResource Quiet}" Margin="0,0,10,4" ToolTip="Ticks the rows shown by the search box and unticks all others (e.g. type IPE, HEA)"/>
+              <Button x:Name="IncludeVisible" Content="Untick not visible" Style="{StaticResource Quiet}" Margin="0,0,10,4" ToolTip="Unticks rows with no visible instance (all behind / cut / outside / hidden)"/>
+              <Border Style="{StaticResource Sep}"/>
+              <Button x:Name="SelectDrawing" Content="Select in drawing" Margin="0,0,6,4" ToolTip="Selects the drawing parts of the selected rows (visible ones) in the open drawing"/>
+              <Button x:Name="SelectModel" Content="Select in model" Margin="0,0,0,4" ToolTip="Selects the model parts of the selected rows in the Tekla model"/>
+            </WrapPanel>
+          </Border>
+          <DataGrid x:Name="Groups" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Extended" SelectionUnit="FullRow"
+                    HeadersVisibility="Column" RowHeaderWidth="0" RowHeight="36" ColumnHeaderHeight="34" GridLinesVisibility="Horizontal" BorderThickness="0" FontSize="12">
+            <DataGrid.Style><Style TargetType="DataGrid"><Setter Property="Background" Value="White"/><Setter Property="RowBackground" Value="White"/><Setter Property="AlternatingRowBackground" Value="White"/><Setter Property="HorizontalGridLinesBrush" Value="#E1E6EC"/><Setter Property="Foreground" Value="#0E1621"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#121A23"/><Setter Property="RowBackground" Value="#121A23"/><Setter Property="AlternatingRowBackground" Value="#121A23"/><Setter Property="HorizontalGridLinesBrush" Value="#243140"/><Setter Property="Foreground" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style></DataGrid.Style>
+            <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#44515E"/><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="BorderBrush" Value="#D5DCE4"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Padding" Value="10,0"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#121A23"/><Setter Property="Foreground" Value="#A9B5C1"/><Setter Property="BorderBrush" Value="#2E3C4A"/></DataTrigger></Style.Triggers></Style></DataGrid.ColumnHeaderStyle>
+            <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding Excluded}" Value="True"><Setter Property="Opacity" Value="0.45"/></DataTrigger><DataTrigger Binding="{Binding Include}" Value="False"><Setter Property="Opacity" Value="0.6"/></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+            <DataGrid.CellStyle><Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,0"/>
+              <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+              <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#330B5FD9"/><Setter Property="Foreground" Value="{Binding Foreground,RelativeSource={RelativeSource AncestorType=DataGridRow}}"/></Trigger></Style.Triggers></Style></DataGrid.CellStyle>
+            <DataGrid.ContextMenu><ContextMenu>
+              <MenuItem Header="Select in drawing" Command="{StaticResource Do}" CommandParameter="SelectDrawing"/>
+              <MenuItem Header="Select in model" Command="{StaticResource Do}" CommandParameter="SelectModel"/>
+              <Separator/>
+              <MenuItem Header="Tick only these rows" Command="{StaticResource Do}" CommandParameter="IncludeSelected"/>
+              <MenuItem Header="Exclude (anchor bolts etc.)" Command="{StaticResource Do}" CommandParameter="ExcludeRows"/>
+            </ContextMenu></DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="INCLUDE" Width="64"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Include,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+              <DataGridTextColumn Header="GROUP" Binding="{Binding Key}" IsReadOnly="True" Width="*" MinWidth="140"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+              <DataGridTextColumn Header="PROFILE" Binding="{Binding Profiles}" IsReadOnly="True" Width="130"/>
+              <DataGridTextColumn Header="NAME" Binding="{Binding Names}" IsReadOnly="True" Width="110"/>
+              <DataGridTextColumn Header="IN VIEWS" Binding="{Binding Instances}" IsReadOnly="True" Width="74"/>
+              <DataGridTextColumn Header="VISIBLE" Binding="{Binding Visible}" IsReadOnly="True" Width="66"/>
+              <DataGridTextColumn Header="BEHIND" Binding="{Binding Behind}" IsReadOnly="True" Width="66"/>
+              <DataGridTextColumn Header="CUT" Binding="{Binding Cut}" IsReadOnly="True" Width="52"/>
+              <DataGridTextColumn Header="OUTSIDE" Binding="{Binding Outside}" IsReadOnly="True" Width="68"/>
+              <DataGridTextColumn Header="HIDDEN" Binding="{Binding Hidden}" IsReadOnly="True" Width="64"/>
+              <DataGridTextColumn Header="MARKED" Binding="{Binding Marked}" IsReadOnly="True" Width="68"/>
+              <DataGridTextColumn Header="MAIN" Binding="{Binding Main}" IsReadOnly="True" Width="54"/>
+              <DataGridTextColumn Header="NOTE" Binding="{Binding Note}" IsReadOnly="True" Width="96"/>
+            </DataGrid.Columns>
+          </DataGrid>
+          <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" MaxWidth="380">
+            <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding HasItems,ElementName=Groups}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></StackPanel.Style>
+            <TextBlock Text="Open the GA drawing in Tekla, then press Read open drawing" FontSize="14" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock Text="Every profile / assembly becomes a row with how many of its parts are visible, behind other parts, cut by the view, or outside it." Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,6,0,0"/>
+          </StackPanel>
+          <TextBlock Grid.Row="3" Text="Behind = covered by parts fully in front of it  ·  Cut = crosses the view depth  ·  Counts are per view (a part in 3 views counts 3)" Style="{StaticResource Hint}" Margin="16,8,16,10"/>
+        </Grid>
+      </Border>
+
+    </Grid>
+
+    <!-- Busy overlay -->
+    <Grid Grid.Row="1">
+      <Grid.Style><Style TargetType="Grid"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsEnabled,ElementName=Editor}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Grid.Style>
+      <Border Background="#33000000"/>
+      <Border Style="{StaticResource Card}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="22,16" MinWidth="320" TextElement.Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Window}}">
+        <StackPanel>
+          <TextBlock Text="Working with Tekla…" FontSize="14" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding Text,ElementName=Status}" Style="{StaticResource Hint}" MaxWidth="460" Margin="0,6,0,12"/>
+          <ProgressBar IsIndeterminate="True" Height="4" Foreground="#0B5FD9" Background="#260B5FD9" BorderThickness="0"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Background="#0B1F2A">
+      <DockPanel Margin="16,0">
+        <Button x:Name="Cancel" DockPanel.Dock="Right" Content="Cancel" Visibility="Collapsed" Style="{StaticResource OnDark}" Padding="10,1" Margin="8,3,0,3"/>
+        <ProgressBar x:Name="Progress" DockPanel.Dock="Right" Width="140" Height="4" Margin="8,0" Visibility="Collapsed" IsIndeterminate="True" Foreground="#3FA2E8" Background="#1B3542" BorderThickness="0"/>
+        <TextBlock x:Name="Status" Text="Ready" Foreground="#C9DAE5" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

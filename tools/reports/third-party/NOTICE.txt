@@ -1,0 +1,11 @@
+iTextSharp.LGPLv2.Core 3.7.12, Vahid Nasiri and iText contributors. LGPL-2.0-only. Unmodified net462 DLL from the official NuGet package. Corresponding source commit: 0272d63668ea74f64839e86f8455bdbeb543b9a7. Source supplied in iTextSharp-3.7.12-Source.zip. Dynamically linked; replacement/rebuilding/debugging of the library is permitted. DAYWALKER source is supplied separately.
+BouncyCastle.Cryptography 2.6.2, The Legion of the Bouncy Castle Inc., MIT license.
+DejaVu Sans 2.37, Bitstream Vera license; DejaVu changes public domain. Fonts embedded in output PDFs.
+SkiaSharp 3.119.1, Microsoft Corporation, MIT license; managed dependency and matching Win32 x64 native engine supplied. Startup and clean-runtime probe validate the native decoder.
+
+SkiaSharp 3.119.1 - MIT. Official NuGet runtime assets; see SkiaSharp-LICENSE.txt
+SkiaSharp.NativeAssets.Win32 3.119.1 - MIT. Official NuGet runtime assets; see SkiaSharp.NativeAssets.Win32-LICENSE.txt
+System.Memory 4.5.5 - MIT. Official NuGet runtime assets; see System.Memory-LICENSE.txt
+System.Buffers 4.5.1 - MIT. Official NuGet runtime assets; see System.Buffers-LICENSE.txt
+System.Runtime.CompilerServices.Unsafe 4.5.3 - MIT. Official NuGet runtime assets; see System.Runtime.CompilerServices.Unsafe-LICENSE.txt
+System.Numerics.Vectors 4.5.0 - MIT. Official NuGet runtime assets; see System.Numerics.Vectors-LICENSE.txt

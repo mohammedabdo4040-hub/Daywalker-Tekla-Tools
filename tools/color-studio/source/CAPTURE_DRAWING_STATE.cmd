@@ -1,0 +1,10 @@
+@echo off
+cd /d "%~dp0"
+if not exist "%~dp0captures" mkdir "%~dp0captures"
+choice /c BAUFI /m "B=before A=after U=undo F=opacity50 I=opacity100"
+set "capture_label=before"
+if errorlevel 2 set "capture_label=after"
+if errorlevel 3 set "capture_label=undo"
+if errorlevel 4 set "capture_label=opacity50"
+if errorlevel 5 set "capture_label=opacity100"
+start /wait "" "%~dp0app\Daywalker.ColorStudio.exe" --probe "%~dp0captures\%capture_label%.json"

@@ -1,0 +1,513 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:OpenDcs.UI;assembly=Daywalker.ColorStudio"
+        xmlns:dw="clr-namespace:Daywalker.UiKit;assembly=Daywalker.UiKit"
+        Title="Daywalker Color Studio" Tag="True" Width="1360" Height="860" MinWidth="1180" MinHeight="720"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="12"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        dw:WindowPrefs.Remember="True">
+  <!-- Daywalker Color Studio — interface 2.0 (rebuilt from scratch).
+       Every x:Name used by MainController is kept with the same element type. -->
+  <Window.Style><Style TargetType="Window"><Setter Property="Background" Value="#E9EDF2"/><Setter Property="Foreground" Value="#0E1621"/>
+    <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource Self}}" Value="True"><Setter Property="Background" Value="#080D12"/><Setter Property="Foreground" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style></Window.Style>
+  <Window.Resources>
+    <local:SwatchConverter x:Key="Swatch"/><local:ContrastConverter x:Key="Contrast"/>
+
+    <!-- Buttons (light values in setters, dark values in the Dark trigger) -->
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="12,7"/><Setter Property="Margin" Value="0,0,6,0"/>
+      <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#0E1621"/>
+      <Setter Property="BorderBrush" Value="#AEB9C5"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid>
+          <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6"/>
+          <Border x:Name="Hover" Background="{TemplateBinding Foreground}" Opacity="0" CornerRadius="6"/>
+          <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          <Border x:Name="Focus" BorderBrush="#0B5FD9" BorderThickness="2" CornerRadius="6" Opacity="0"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Opacity" Value="0.06"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Opacity" Value="0.14"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="Opacity" Value="1"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="Foreground" Value="#F1F5F9"/><Setter Property="BorderBrush" Value="#405264"/></DataTrigger></Style.Triggers>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#0B5FD9"/><Setter Property="BorderBrush" Value="#0B5FD9"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#3B8BF5"/><Setter Property="BorderBrush" Value="#3B8BF5"/><Setter Property="Foreground" Value="White"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Soft" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#DCE9FC"/><Setter Property="BorderBrush" Value="#DCE9FC"/><Setter Property="Foreground" Value="#0849A8"/><Setter Property="FontWeight" Value="SemiBold"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#163A66"/><Setter Property="BorderBrush" Value="#163A66"/><Setter Property="Foreground" Value="#C2DCFF"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="#0B5FD9"/><Setter Property="Padding" Value="8,5"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="#7DB8FF"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Foreground" Value="#B3261E"/><Setter Property="BorderBrush" Value="#E2A9A4"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="Foreground" Value="#F28B82"/><Setter Property="BorderBrush" Value="#7A3A35"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="OnDark" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#16313F"/><Setter Property="BorderBrush" Value="#2C4B5C"/><Setter Property="Foreground" Value="#E6EEF4"/><Setter Property="Padding" Value="11,5"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#16313F"/><Setter Property="BorderBrush" Value="#2C4B5C"/><Setter Property="Foreground" Value="#E6EEF4"/></DataTrigger></Style.Triggers></Style>
+
+    <!-- ComboBox: own template so it can go dark (the Windows default ignores Background) -->
+    <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="8,5"/><Setter Property="Foreground" Value="{Binding Foreground,RelativeSource={RelativeSource AncestorType=ComboBox}}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+        <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#380B5FD9"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="#5A0B5FD9"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="MinHeight" Value="30"/><Setter Property="Padding" Value="8,4"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#0E1621"/><Setter Property="BorderBrush" Value="#AEB9C5"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+        <Grid>
+          <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+              <Border x:Name="Box" Background="{Binding Background,RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderBrush="{Binding BorderBrush,RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderThickness="1" CornerRadius="5">
+                <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Data="M0,0 L4,4 L8,0" Stroke="#5F6B77" StrokeThickness="1.5"/>
+              </Border>
+              <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#0B5FD9"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></ToggleButton.Template>
+          </ToggleButton>
+          <ContentPresenter IsHitTestVisible="False" Margin="9,0,26,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                            Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+          <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Margin="0,2,0,0"
+                    MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}" TextElement.Foreground="{TemplateBinding Foreground}">
+              <ScrollViewer Margin="0,3"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="Foreground" Value="#F1F5F9"/><Setter Property="BorderBrush" Value="#405264"/></DataTrigger></Style.Triggers>
+    </Style>
+    <Style TargetType="TextBox"><Setter Property="MinHeight" Value="30"/><Setter Property="Padding" Value="8,4"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#0E1621"/><Setter Property="BorderBrush" Value="#AEB9C5"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CaretBrush" Value="#0E1621"/>
+      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="Foreground" Value="#F1F5F9"/><Setter Property="BorderBrush" Value="#405264"/><Setter Property="CaretBrush" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style>
+    <Style TargetType="CheckBox"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,0,8"/><Setter Property="Foreground" Value="#1C2833"/><Setter Property="Cursor" Value="Hand"/>
+      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Foreground" Value="#E2E8EE"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Width" Value="32"/><Setter Property="Height" Value="20"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><Grid Width="32" Height="18" Background="Transparent">
+        <Border x:Name="Track" Background="#AEB9C5" CornerRadius="9" BorderBrush="Transparent" BorderThickness="1"/>
+        <Ellipse x:Name="Knob" Width="14" Height="14" Fill="White" Margin="2,0" HorizontalAlignment="Left"/>
+      </Grid><ControlTemplate.Triggers>
+        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#0B5FD9"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#3B8EEA"/></Trigger>
+      </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <!-- Text and surfaces -->
+    <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#46525F"/><Setter Property="FontSize" Value="11"/><Setter Property="Margin" Value="0,0,0,4"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Foreground" Value="#B4C0CC"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#56636F"/><Setter Property="FontSize" Value="11"/><Setter Property="TextWrapping" Value="Wrap"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Foreground" Value="#A9B5C1"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="StepTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <Style x:Key="StepNo" TargetType="Border"><Setter Property="Width" Value="22"/><Setter Property="Height" Value="22"/><Setter Property="CornerRadius" Value="11"/><Setter Property="Background" Value="#0B5FD9"/><Setter Property="Margin" Value="0,0,10,0"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#3B8BF5"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="StepNoText" TargetType="TextBlock"><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="11"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C9D2DC"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#121A23"/><Setter Property="BorderBrush" Value="#2E3C4A"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Panel" TargetType="Border"><Setter Property="Background" Value="#F5F8FB"/><Setter Property="BorderBrush" Value="#D3DAE2"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#18222D"/><Setter Property="BorderBrush" Value="#2E3C4A"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Pill" TargetType="Border"><Setter Property="Background" Value="#EEF2F6"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="8,2"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#243444"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Sep" TargetType="Border"><Setter Property="Width" Value="1"/><Setter Property="Height" Value="22"/><Setter Property="Background" Value="#C3CCD6"/><Setter Property="Margin" Value="0,0,12,4"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#405264"/></DataTrigger></Style.Triggers></Style>
+    <Style x:Key="Rule" TargetType="Border"><Setter Property="Height" Value="1"/><Setter Property="Background" Value="#D5DCE4"/><Setter Property="Margin" Value="-16,16,-16,16"/><Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#2E3C4A"/></DataTrigger></Style.Triggers></Style>
+
+    <!-- Shortcut command (Daywalker.UiKit): parameter = control name -->
+    <dw:Invoke x:Key="Do"/>
+    <Style x:Key="HeaderToggle" TargetType="ToggleButton">
+      <Setter Property="Foreground" Value="#E6EEF4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,6,0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
+        <Border x:Name="B" Background="#16313F" BorderBrush="#2C4B5C" BorderThickness="1" CornerRadius="6" Padding="11,5"><ContentPresenter VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="B" Property="Background" Value="#24526B"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#4C7A92"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Key" TargetType="Border"><Setter Property="Background" Value="{DynamicResource KeyBg}"/><Setter Property="BorderBrush" Value="{DynamicResource KeyBorder}"/><Setter Property="BorderThickness" Value="1,1,1,2"/><Setter Property="CornerRadius" Value="4"/><Setter Property="Padding" Value="6,1"/><Setter Property="Margin" Value="0,0,12,6"/><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+
+
+    <!-- Tabs (used by GA Tools) -->
+    <Style TargetType="TabControl">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl">
+        <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <WrapPanel IsItemsHost="True" Margin="0,0,0,10"/>
+          <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
+        </Grid>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="TabItem">
+      <Setter Property="Foreground" Value="#46525F"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="11.5"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+        <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="8,5" Margin="0,0,2,2" CornerRadius="4,4,0,0">
+          <ContentPresenter ContentSource="Header"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#0B5FD9"/><Setter TargetName="Bd" Property="Background" Value="#160B5FD9"/></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#100B5FD9"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers>
+        <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#0B5FD9"/></Trigger>
+        <DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Foreground" Value="#B4C0CC"/></DataTrigger>
+        <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsSelected,RelativeSource={RelativeSource Self}}" Value="True"/><Condition Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Foreground" Value="#7DB8FF"/></MultiDataTrigger>
+      </Style.Triggers>
+    </Style>
+    <!-- Slim scrollbars that follow the theme -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/><Setter Property="MinWidth" Value="10"/><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#9FAAB6"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="2">
+          <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="{Binding Foreground,RelativeSource={RelativeSource AncestorType=ScrollBar}}"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        </Track>
+      </ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/><Setter Property="MinWidth" Value="0"/><Setter Property="Height" Value="10"/><Setter Property="MinHeight" Value="10"/>
+          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="False" Margin="2">
+              <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="{Binding Foreground,RelativeSource={RelativeSource AncestorType=ScrollBar}}"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+            </Track>
+          </ControlTemplate></Setter.Value></Setter>
+        </Trigger>
+        <DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Foreground" Value="#4A5D70"/></DataTrigger>
+      </Style.Triggers>
+    </Style>
+  </Window.Resources>
+  <Window.InputBindings>
+    <KeyBinding Key="F5" Command="{StaticResource Do}" CommandParameter="Scan"/>
+    <KeyBinding Key="F" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="Filter"/>
+    <KeyBinding Key="P" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="Preview"/>
+    <KeyBinding Key="Return" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="Apply"/>
+    <KeyBinding Key="F9" Command="{StaticResource Do}" CommandParameter="Apply"/>
+    <KeyBinding Key="K" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="CaptureDrawings"/>
+    <KeyBinding Key="S" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="SavePreset"/>
+    <KeyBinding Key="O" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="LoadPreset"/>
+    <KeyBinding Key="E" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="Export"/>
+    <KeyBinding Key="Z" Modifiers="Ctrl+Shift" Command="{StaticResource Do}" CommandParameter="UndoLast"/>
+    <KeyBinding Key="D" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="DarkMode"/>
+    <KeyBinding Key="T" Modifiers="Ctrl" Command="{StaticResource Do}" CommandParameter="Pin"/>
+    <KeyBinding Key="F1" Command="{StaticResource Do}" CommandParameter="ShortcutsToggle"/>
+    <KeyBinding Key="Escape" Command="{StaticResource Do}" CommandParameter="Cancel"/>
+  </Window.InputBindings>
+
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+
+    <!-- ═════════ Header ═════════ -->
+    <Border Grid.Row="0" Background="#0B1F2A">
+      <Grid Margin="16,0,16,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <!-- Brand logo on its own white badge: the navy artwork stays true in light and dark mode -->
+        <Border Background="White" CornerRadius="8" Padding="10,4" VerticalAlignment="Center" BorderBrush="#2C4B5C" BorderThickness="1">
+          <Image x:Name="BrandLogo" Height="54" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="Daywalker logo"/>
+        </Border>
+        <Border Grid.Column="1" Width="1" Background="#264150" Margin="14,14"/>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Color Studio" FontSize="19" FontWeight="SemiBold" Foreground="#F4F8FB"/>
+            <Border Background="#16313F" CornerRadius="4" Padding="6,1" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="TEKLA 2026" FontSize="9" FontWeight="SemiBold" Foreground="#8FB6CC"/></Border>
+          </StackPanel>
+          <TextBlock x:Name="Subtitle" Text="Color drawings by profile" Foreground="#8FAEC0" FontSize="11" Margin="0,2,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Background="#13303D" CornerRadius="14" Padding="10,5" Margin="0,0,10,0" MaxWidth="320" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="7" Height="7" Fill="#3FB27F" Margin="0,0,7,0" VerticalAlignment="Center"/>
+              <TextBlock x:Name="Connection" Text="Connecting to Tekla…" Foreground="#D3E4EE" FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="280" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+            </StackPanel>
+          </Border>
+          <Border Background="#13303D" CornerRadius="14" Padding="10,4" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Switch between light and dark interface">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="Dark" Foreground="#D3E4EE" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <CheckBox x:Name="DarkMode" Style="{StaticResource Switch}" Margin="0" IsChecked="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window},Mode=TwoWay}" AutomationProperties.Name="Dark mode"/></StackPanel>
+          </Border>
+          <Button x:Name="IconStyleButton" Content="Icon" Style="{StaticResource OnDark}" Margin="0,0,6,0" ToolTip="Choose the program / Tekla toolbar icon design"/>
+          <Button x:Name="GaTools" Visibility="Collapsed" Content="GA Tools" Style="{StaticResource OnDark}" Margin="0,0,6,0" ToolTip="Marks, hidden parts and exclusions for GA / erection drawings (Ctrl+G)"/>
+          <ToggleButton x:Name="ShortcutsToggle" Content="Shortcuts" Style="{StaticResource HeaderToggle}" ToolTip="Keyboard shortcuts (F1)"/>
+          <Popup IsOpen="{Binding IsChecked,ElementName=ShortcutsToggle}" PlacementTarget="{Binding ElementName=ShortcutsToggle}" Placement="Bottom" HorizontalOffset="-160" VerticalOffset="8" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+            <Border Background="{DynamicResource PopupBg}" BorderBrush="{DynamicResource PopupBorder}" BorderThickness="1" CornerRadius="10" Padding="16,14" Margin="0,0,8,8" TextElement.Foreground="{DynamicResource PopupFg}">
+              <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.25"/></Border.Effect>
+              <StackPanel><TextBlock Text="Keyboard shortcuts" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,10"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions><Border Grid.Row="0" Style="{StaticResource Key}"><TextBlock Text="F5" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="0" Grid.Column="1" Text="Scan" Margin="0,1,0,6"/><Border Grid.Row="1" Style="{StaticResource Key}"><TextBlock Text="Ctrl+K" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="1" Grid.Column="1" Text="Capture selected drawings" Margin="0,1,0,6"/><Border Grid.Row="2" Style="{StaticResource Key}"><TextBlock Text="Ctrl+F" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="2" Grid.Column="1" Text="Filter groups" Margin="0,1,0,6"/><Border Grid.Row="3" Style="{StaticResource Key}"><TextBlock Text="Ctrl+P" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="3" Grid.Column="1" Text="Preview drawing" Margin="0,1,0,6"/><Border Grid.Row="4" Style="{StaticResource Key}"><TextBlock Text="Ctrl+Enter / F9" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="4" Grid.Column="1" Text="Apply" Margin="0,1,0,6"/><Border Grid.Row="5" Style="{StaticResource Key}"><TextBlock Text="Ctrl+Shift+Z" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="5" Grid.Column="1" Text="Undo last operation" Margin="0,1,0,6"/><Border Grid.Row="6" Style="{StaticResource Key}"><TextBlock Text="Ctrl+S / Ctrl+O" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="6" Grid.Column="1" Text="Save / load preset" Margin="0,1,0,6"/><Border Grid.Row="7" Style="{StaticResource Key}"><TextBlock Text="Ctrl+E" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="7" Grid.Column="1" Text="Export color report" Margin="0,1,0,6"/><Border Grid.Row="8" Style="{StaticResource Key}"><TextBlock Text="Ctrl+D" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="8" Grid.Column="1" Text="Dark mode" Margin="0,1,0,6"/><Border Grid.Row="9" Style="{StaticResource Key}"><TextBlock Text="Ctrl+T" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="9" Grid.Column="1" Text="Pin window on top" Margin="0,1,0,6"/><Border Grid.Row="10" Style="{StaticResource Key}"><TextBlock Text="Esc" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="10" Grid.Column="1" Text="Cancel running operation" Margin="0,1,0,6"/><Border Grid.Row="11" Style="{StaticResource Key}"><TextBlock Text="F1" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="11" Grid.Column="1" Text="Show / hide this list" Margin="0,1,0,6"/><Border Grid.Row="12" Style="{StaticResource Key}"><TextBlock Text="Ctrl+G" FontFamily="Consolas" FontSize="11"/></Border><TextBlock Grid.Row="12" Grid.Column="1" Text="Open GA Tools" Margin="0,1,0,6"/></Grid></StackPanel>
+            </Border>
+          </Popup>
+          <Button x:Name="Pin" Content="Pin" ToolTip="Keep this window on top of Tekla (Ctrl+T)" Style="{StaticResource OnDark}"/>
+          <Button x:Name="About" Content="About" Style="{StaticResource OnDark}" Margin="0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ═════════ Workspace (disabled while an operation runs) ═════════ -->
+    <Grid x:Name="Editor" Grid.Row="1" Margin="16,14,16,14">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="292"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+      <!-- ───── Left rail: the workflow, top to bottom ───── -->
+      <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource Card}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="16,16,16,16">
+
+            <!-- 1 · Group & scan -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Border><Border.Style><Style TargetType="Border" BasedOn="{StaticResource StepNo}"><Style.Triggers><DataTrigger Binding="{Binding HasItems,ElementName=Groups}" Value="True"><Setter Property="Background" Value="#1E8E5A"/></DataTrigger></Style.Triggers></Style></Border.Style>
+              <TextBlock><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource StepNoText}"><Setter Property="Text" Value="1"/><Style.Triggers><DataTrigger Binding="{Binding HasItems,ElementName=Groups}" Value="True"><Setter Property="Text" Value="✓"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Border><TextBlock Text="Group parts" Style="{StaticResource StepTitle}"/></StackPanel>
+            <TextBlock Text="Color by" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="Mode" SelectedValuePath="Tag" SelectedValue="{Binding Options.Mode}">
+              <ComboBoxItem Content="Profile" Tag="Profile"/><ComboBoxItem Content="Phase" Tag="Phase"/><ComboBoxItem Content="Material" Tag="Material"/><ComboBoxItem Content="Class" Tag="Class"/><ComboBoxItem Content="Assembly" Tag="Assembly"/><ComboBoxItem Content="UDA" Tag="UDA"/>
+            </ComboBox>
+            <StackPanel x:Name="UdaPanel" Visibility="Collapsed" Margin="0,10,0,0"><TextBlock Text="UDA name" Style="{StaticResource Label}"/><TextBox Text="{Binding Options.Uda,UpdateSourceTrigger=PropertyChanged}" ToolTip="Exact model part UDA name"/></StackPanel>
+            <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel><TextBlock Text="Drawing type" Style="{StaticResource Label}"/>
+                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Options.DrawingType}"><ComboBoxItem Content="All" Tag="All"/><ComboBoxItem Content="GA" Tag="GA"/><ComboBoxItem Content="Assembly" Tag="Assembly"/><ComboBoxItem Content="Cast Unit" Tag="CastUnit"/><ComboBoxItem Content="Single Part" Tag="SinglePart"/></ComboBox></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Text="Scan from" Style="{StaticResource Label}"/>
+                <ComboBox x:Name="ScanFrom" SelectedValuePath="Tag" SelectedValue="{Binding Options.ScanFrom}"><ComboBoxItem Content="Whole model" Tag="WholeModel"/><ComboBoxItem Content="Open drawing" Tag="OpenDrawing"/><ComboBoxItem Content="Captured" Tag="SelectedDrawings"/></ComboBox></StackPanel>
+            </Grid>
+            <Button x:Name="Scan" Content="Scan model" ToolTip="Scan and build the color table (F5)" Style="{StaticResource Primary}" Margin="0,12,0,0" Padding="12,9"/>
+
+            <Border Style="{StaticResource Rule}"/>
+
+            <!-- 2 · Target drawings -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Border Style="{StaticResource StepNo}"><TextBlock Text="2" Style="{StaticResource StepNoText}"/></Border><TextBlock Text="Choose drawings" Style="{StaticResource StepTitle}"/></StackPanel>
+            <Border Style="{StaticResource Panel}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+              <StackPanel>
+                <TextBlock Text="From Document Manager" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,2"/>
+                <TextBlock Text="Select drawing rows (Ctrl / Shift), then capture. The list stays fixed until you capture again." Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Button x:Name="CaptureDrawings" Content="Capture selected" Style="{StaticResource Soft}" Margin="0" ToolTip="Select DRAWING rows in Document Manager with Ctrl/Shift, then capture. This fixes the exact list until you capture again. (Ctrl+K)"/>
+                  <Button x:Name="ClearDrawings" Grid.Column="1" Content="Clear" Style="{StaticResource Quiet}" Margin="6,0,0,0"/>
+                </Grid>
+                <TextBlock x:Name="CapturedCount" Text="No captured drawings" TextWrapping="Wrap" FontSize="11" Margin="0,8,0,0"/>
+              </StackPanel>
+            </Border>
+            <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel><TextBlock Text="Apply to" Style="{StaticResource Label}"/>
+                <ComboBox x:Name="Scope" SelectedValuePath="Tag" SelectedValue="{Binding Options.Scope}"><ComboBoxItem Content="Open drawing" Tag="OpenDrawing"/><ComboBoxItem Content="Captured drawings" Tag="SelectedDrawings"/><ComboBoxItem Content="All drawings" Tag="AllDrawings"/></ComboBox></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Text="Views" Style="{StaticResource Label}"/>
+                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Options.Views}"><ComboBoxItem Content="All views" Tag="AllViews"/><ComboBoxItem Content="3D only" Tag="ThreeDOnly"/></ComboBox></StackPanel>
+            </Grid>
+            <Button x:Name="InspectBatch" Content="Inspect target drawings" Margin="0,10,0,0" ToolTip="Read-only list of the drawings the current scope will touch"/>
+
+            <Border Style="{StaticResource Rule}"/>
+
+            <!-- 3 · Drawing output -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Border Style="{StaticResource StepNo}"><TextBlock Text="3" Style="{StaticResource StepNoText}"/></Border><TextBlock Text="Drawing output" Style="{StaticResource StepTitle}"/></StackPanel>
+            <TextBlock Text="Color these line types" Style="{StaticResource Label}"/>
+            <UniformGrid Columns="2" Margin="0,2,0,2">
+              <CheckBox Content="Visible" IsChecked="{Binding Options.Visible}"/><CheckBox Content="Hidden" IsChecked="{Binding Options.Hidden}"/>
+              <CheckBox Content="Section lines" IsChecked="{Binding Options.Section}"/><CheckBox Content="Section fill" IsChecked="{Binding Options.SectionFace}"/>
+            </UniformGrid>
+            <TextBlock Text="Face fill style" Style="{StaticResource Label}" Margin="0,4,0,4"/>
+            <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Options.FillMode}"><ComboBoxItem Content="White tint (original behavior)" Tag="WhiteTint"/><ComboBoxItem Content="Open hatch / no background" Tag="OpenHatch"/></ComboBox>
+            <CheckBox Content="Modify changed parts only" IsChecked="{Binding Options.ChangesOnly}" Margin="0,10,0,0"/>
+
+            <TextBlock Text="LEGEND" FontSize="10" FontWeight="SemiBold" Foreground="#56636F" Margin="0,14,0,8"/>
+            <CheckBox Content="Add legend to drawing" IsChecked="{Binding Options.AddLegend}"/>
+            <CheckBox Content="Leave plates out of legend" IsChecked="{Binding Options.SkipPlatesInLegend}"/>
+            <Grid Margin="0,2,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel><TextBlock Text="Content" Style="{StaticResource Label}"/>
+                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Options.LegendInfo}"><ComboBoxItem Content="Label" Tag="Label"/><ComboBoxItem Content="Label + count" Tag="LabelAndCount"/></ComboBox></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Text="Size" Style="{StaticResource Label}"/>
+                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Options.LegendSize}"><ComboBoxItem Content="Small" Tag="Small"/><ComboBoxItem Content="Medium" Tag="Medium"/><ComboBoxItem Content="Large" Tag="Large"/></ComboBox></StackPanel>
+            </Grid>
+            <UniformGrid Columns="3" Margin="0,10,0,0">
+              <Button x:Name="PlaceLegend" Content="Place" Padding="4,6" Margin="0,0,4,0" ToolTip="Pick the legend's top-left point in the open drawing"/>
+              <Button x:Name="UpdateLegend" Content="Update" Padding="4,6" Margin="2,0,2,0" ToolTip="Rebuild the legend only; part colors stay unchanged"/>
+              <Button x:Name="SelectLegend" Content="Select" Padding="4,6" Margin="4,0,0,0" ToolTip="Select the whole legend so you can move it with Tekla Move"/>
+            </UniformGrid>
+
+            <Border Style="{StaticResource Rule}"/>
+
+            <!-- Presets & history -->
+            <TextBlock Text="PRESETS &amp; TEMPLATES" FontSize="10" FontWeight="SemiBold" Foreground="#56636F" Margin="0,0,0,8"/>
+            <UniformGrid Columns="2"><Button x:Name="SavePreset" Content="Save preset" Padding="6,7" Margin="0,0,4,0"/><Button x:Name="LoadPreset" Content="Load preset" Padding="6,7" Margin="4,0,0,0"/></UniformGrid>
+            <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <ComboBox x:Name="WorkflowTemplate" SelectedIndex="0"><ComboBoxItem Content="Profiles / fabrication"/><ComboBoxItem Content="Phases / erection"/><ComboBoxItem Content="Materials / review"/></ComboBox>
+              <Button x:Name="UseTemplate" Grid.Column="1" Content="Load + scan" Margin="6,0,0,0" ToolTip="Load this workflow template and scan immediately"/>
+            </Grid>
+            <Button x:Name="Export" Content="Export color report (HTML)" Margin="0,8,0,0"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- ───── Center: the color table ───── -->
+      <Border Grid.Column="2" Grid.Row="0" Style="{StaticResource Card}">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+          <!-- Title + filter -->
+          <Grid Margin="16,14,16,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Style="{StaticResource StepNo}"><TextBlock Text="4" Style="{StaticResource StepNoText}"/></Border>
+              <TextBlock Text="Set colors" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <Border Style="{StaticResource Pill}" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock x:Name="GroupCount" Text="0 / 0 groups" FontSize="11"/></Border>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+              <Grid Width="190" Margin="0,0,8,0">
+                <TextBox x:Name="Filter" Padding="26,4,8,4" ToolTip="Filter groups by name (Ctrl+F)" AutomationProperties.Name="Filter groups"/>
+                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#56636F" Margin="9,0,0,1" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                <TextBlock Text="Filter groups" Foreground="#6B7682" Margin="27,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                  <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Filter}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                </TextBlock>
+              </Grid>
+              <Button x:Name="SelectAll" Content="Select all" Style="{StaticResource Quiet}"/>
+              <Button x:Name="SkipAll" Content="Skip all" Style="{StaticResource Quiet}"/>
+              <Button x:Name="ResetColors" Content="Reset colors" Style="{StaticResource Quiet}" Margin="0"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- Bulk edit bar: acts on selected rows, or all filtered rows -->
+          <Border Grid.Row="1" Style="{StaticResource Panel}" BorderThickness="0,1,0,1" Padding="16,9">
+            <WrapPanel VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,4" ToolTip="Acts on the selected rows; if none are selected, on all filtered rows">
+                <TextBlock Text="Apply to: " FontSize="11" Opacity="0.75"/>
+                <TextBlock FontWeight="SemiBold" FontSize="11"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="{Binding SelectedItems.Count,ElementName=Groups,StringFormat={}{0} selected}"/>
+                  <Style.Triggers><DataTrigger Binding="{Binding SelectedItems.Count,ElementName=Groups}" Value="0"><Setter Property="Text" Value="all filtered rows"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+              </StackPanel>
+              <ComboBox x:Name="QuickTarget" SelectedIndex="0" Width="78" Margin="0,0,6,4"><ComboBoxItem Content="Lines"/><ComboBoxItem Content="Faces"/></ComboBox>
+              <Button x:Name="QuickColor" Content="Pick color" Width="96" Background="#E73C32" BorderBrush="#E73C32" Foreground="White" Margin="0,0,6,4"/>
+              <Button x:Name="QuickApply" Content="Assign" Margin="0,0,6,4"/>
+              <Button x:Name="QuickOn" Content="On" Padding="10,7" Margin="0,0,2,4"/><Button x:Name="QuickOff" Content="Off" Padding="10,7" Margin="0,0,12,4"/>
+              <Border Style="{StaticResource Sep}"/>
+              <TextBlock Text="Face" VerticalAlignment="Center" Margin="0,0,6,4"/>
+              <TextBox x:Name="QuickOpacity" Text="50" Width="44" Margin="0,0,3,4" ToolTip="0: no fill. 100: solid. White tint: lighter color; Open hatch: approximate density, not alpha transparency."/>
+              <TextBlock Text="%" VerticalAlignment="Center" Opacity="0.7" Margin="0,0,6,4"/>
+              <Button x:Name="SetOpacity" Content="Set" Padding="10,7" Margin="0,0,12,4"/>
+              <Border Style="{StaticResource Sep}"/>
+              <Button x:Name="PrintColors" Content="Print palette" Style="{StaticResource Soft}" Margin="0,0,6,4" ToolTip="Distinct, darker colors for the selected target. Other settings stay unchanged. Preview before applying."/>
+              <Button x:Name="ByClass" Content="By class" Margin="0,0,6,4"/>
+              <Button x:Name="ExcludeGroups" Content="Exclude" Style="{StaticResource Danger}" Margin="0,0,6,4" ToolTip="Leave the selected groups out of every scan and apply (e.g. anchor bolts D20). Saved with the model; manage the list in GA Tools."/>
+              <Button x:Name="SelectParts" Content="Select in drawing" Margin="0,0,0,4" ToolTip="Select the parts of these groups in the open drawing"/>
+            </WrapPanel>
+          </Border>
+
+          <!-- Table -->
+          <DataGrid x:Name="Groups" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserResizeRows="False"
+                    SelectionMode="Extended" SelectionUnit="FullRow" HeadersVisibility="Column" RowHeaderWidth="0" RowHeight="42" ColumnHeaderHeight="34"
+                    GridLinesVisibility="Horizontal" BorderThickness="0"
+                    EnableRowVirtualization="True" EnableColumnVirtualization="True" ScrollViewer.CanContentScroll="True" FontSize="12">
+            <DataGrid.Style><Style TargetType="DataGrid"><Setter Property="Background" Value="White"/><Setter Property="RowBackground" Value="White"/><Setter Property="AlternatingRowBackground" Value="White"/><Setter Property="HorizontalGridLinesBrush" Value="#E1E6EC"/><Setter Property="Foreground" Value="#0E1621"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#121A23"/><Setter Property="RowBackground" Value="#121A23"/><Setter Property="AlternatingRowBackground" Value="#121A23"/><Setter Property="HorizontalGridLinesBrush" Value="#243140"/><Setter Property="Foreground" Value="#F1F5F9"/></DataTrigger></Style.Triggers></Style></DataGrid.Style>
+            <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader">
+              <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#44515E"/><Setter Property="FontSize" Value="10.5"/><Setter Property="FontWeight" Value="SemiBold"/>
+              <Setter Property="BorderBrush" Value="#D5DCE4"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Padding" Value="10,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="#121A23"/><Setter Property="Foreground" Value="#A9B5C1"/><Setter Property="BorderBrush" Value="#2E3C4A"/></DataTrigger></Style.Triggers>
+            </Style></DataGrid.ColumnHeaderStyle>
+            <DataGrid.RowStyle><Style TargetType="DataGridRow">
+              <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#160B5FD9"/></Trigger>
+                <DataTrigger Binding="{Binding Skip}" Value="True"><Setter Property="Opacity" Value="0.55"/></DataTrigger>
+              </Style.Triggers>
+            </Style></DataGrid.RowStyle>
+            <DataGrid.CellStyle><Style TargetType="DataGridCell">
+              <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+              <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell">
+                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center"/></Border>
+              </ControlTemplate></Setter.Value></Setter>
+              <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#330B5FD9"/><Setter Property="Foreground" Value="{Binding Foreground,RelativeSource={RelativeSource AncestorType=DataGridRow}}"/></Trigger></Style.Triggers>
+            </Style></DataGrid.CellStyle>
+            <DataGrid.ContextMenu><ContextMenu>
+              <MenuItem Header="Pick color…" Command="{StaticResource Do}" CommandParameter="QuickColor"/>
+              <MenuItem Header="Assign picked color" Command="{StaticResource Do}" CommandParameter="QuickApply"/>
+              <Separator/>
+              <MenuItem Header="Turn on" Command="{StaticResource Do}" CommandParameter="QuickOn"/>
+              <MenuItem Header="Turn off" Command="{StaticResource Do}" CommandParameter="QuickOff"/>
+              <MenuItem Header="Print palette" Command="{StaticResource Do}" CommandParameter="PrintColors"/>
+              <MenuItem Header="Colors by class" Command="{StaticResource Do}" CommandParameter="ByClass"/>
+              <Separator/>
+              <MenuItem Header="Select parts in drawing" Command="{StaticResource Do}" CommandParameter="SelectParts"/>
+              <MenuItem Header="Select all rows" Command="{StaticResource Do}" CommandParameter="SelectAll"/>
+              <Separator/>
+              <MenuItem Header="Exclude from scan (anchor bolts etc.)" Command="{StaticResource Do}" CommandParameter="ExcludeGroups"/>
+            </ContextMenu></DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="" Width="16" IsReadOnly="True" CanUserResize="False"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                <Border Width="4" Height="26" CornerRadius="2" HorizontalAlignment="Left">
+                  <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="{Binding Line,Converter={StaticResource Swatch}}"/>
+                    <Style.Triggers><DataTrigger Binding="{Binding LineEnabled}" Value="False"><Setter Property="Background" Value="#C9D2DC"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                </Border>
+              </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+              <DataGridTextColumn Header="#" Binding="{Binding Number}" IsReadOnly="True" Width="40">
+                <DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#5F6B77"/></Style></DataGridTextColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="GROUP" Binding="{Binding Key}" IsReadOnly="True" Width="*" MinWidth="130">
+                <DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="ToolTip" Value="{Binding Key}"/></Style></DataGridTextColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="PARTS" Binding="{Binding Count}" IsReadOnly="True" Width="62">
+                <DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#46525F"/><Setter Property="HorizontalAlignment" Value="Right"/></Style></DataGridTextColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTemplateColumn Header="LINE COLOR" Width="150"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding LineEnabled,UpdateSourceTrigger=PropertyChanged}" ToolTip="Line color on / off"/>
+                  <Button Tag="Line" Content="{Binding LineLabel}" Padding="4,3" Margin="0" Width="88" FontSize="10.5" FontFamily="Consolas" ToolTip="Click to choose a line color">
+                    <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                      <Setter Property="Background" Value="{Binding Line,Converter={StaticResource Swatch}}"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Foreground" Value="{Binding Line,Converter={StaticResource Contrast}}"/>
+                      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="{Binding Line,Converter={StaticResource Swatch}}"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Foreground" Value="{Binding Line,Converter={StaticResource Contrast}}"/></DataTrigger><DataTrigger Binding="{Binding LineEnabled}" Value="False"><Setter Property="Background" Value="#EEF1F5"/><Setter Property="BorderBrush" Value="#C9D2DC"/><Setter Property="Foreground" Value="#5F6B77"/></DataTrigger><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding LineEnabled}" Value="False"/><Condition Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Background" Value="#1B2631"/><Setter Property="BorderBrush" Value="#36475A"/><Setter Property="Foreground" Value="#909DAA"/></MultiDataTrigger></Style.Triggers>
+                    </Style></Button.Style>
+                  </Button>
+                </StackPanel>
+              </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="FACE COLOR  ·  OPACITY" Width="222"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding FaceEnabled,UpdateSourceTrigger=PropertyChanged}" ToolTip="Face color on / off"/>
+                  <Button Tag="Face" Content="{Binding FaceLabel}" Padding="4,3" Margin="0,0,8,0" Width="88" FontSize="10.5" FontFamily="Consolas" ToolTip="Click to choose a face color">
+                    <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                      <Setter Property="Background" Value="{Binding Face,Converter={StaticResource Swatch}}"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Foreground" Value="{Binding Face,Converter={StaticResource Contrast}}"/>
+                      <Style.Triggers><DataTrigger Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"><Setter Property="Background" Value="{Binding Face,Converter={StaticResource Swatch}}"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Foreground" Value="{Binding Face,Converter={StaticResource Contrast}}"/></DataTrigger><DataTrigger Binding="{Binding FaceEnabled}" Value="False"><Setter Property="Background" Value="#EEF1F5"/><Setter Property="BorderBrush" Value="#C9D2DC"/><Setter Property="Foreground" Value="#5F6B77"/></DataTrigger><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding FaceEnabled}" Value="False"/><Condition Binding="{Binding Tag,RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Background" Value="#1B2631"/><Setter Property="BorderBrush" Value="#36475A"/><Setter Property="Foreground" Value="#909DAA"/></MultiDataTrigger></Style.Triggers>
+                    </Style></Button.Style>
+                  </Button>
+                  <TextBox Text="{Binding Opacity,UpdateSourceTrigger=LostFocus,ValidatesOnExceptions=True}" Width="42" Padding="4,2" MinHeight="26" HorizontalContentAlignment="Right" ToolTip="Face opacity: 0–100%"/>
+                  <TextBlock Text="%" VerticalAlignment="Center" Opacity="0.7" Margin="4,0,0,0"/>
+                </StackPanel>
+              </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="SKIP" Width="50"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Skip,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" ToolTip="Leave this group uncolored"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="NO LEGEND" Width="76"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding SkipLegend,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" ToolTip="Color it, but keep it out of the legend"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <!-- Empty state over the table -->
+          <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" MaxWidth="360">
+            <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding HasItems,ElementName=Groups}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></StackPanel.Style>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,14">
+              <Border Width="14" Height="34" CornerRadius="3" Background="#E73C32" Margin="3,0"/><Border Width="14" Height="34" CornerRadius="3" Background="#0B5FD9" Margin="3,0"/>
+              <Border Width="14" Height="34" CornerRadius="3" Background="#1E8E5A" Margin="3,0"/><Border Width="14" Height="34" CornerRadius="3" Background="#F2A900" Margin="3,0"/>
+              <Border Width="14" Height="34" CornerRadius="3" Background="#7B3FB0" Margin="3,0"/>
+            </StackPanel>
+            <TextBlock Text="No color groups yet" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="Choose how to group parts in step 1, then press Scan. Each profile, phase or material becomes one row you can color." Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,6,0,0"/>
+          </StackPanel>
+
+          <TextBlock Grid.Row="3" Text="Ctrl / Shift to select rows  ·  Right-click for actions  ·  Click a header to sort  ·  F1 for shortcuts" Style="{StaticResource Hint}" Margin="16,8,16,10"/>
+        </Grid>
+      </Border>
+
+      <!-- ───── Action bar ───── -->
+      <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="14,10">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="UndoLast" Content="Undo last operation" ToolTip="Undo the last saved Daywalker operation, including its drawings and legend (Ctrl+Shift+Z)"/>
+            <Button x:Name="ResetDrawings" Content="Restore drawing colors" Style="{StaticResource Danger}" ToolTip="Restore colors recorded before this tool modified the drawings"/>
+          </StackPanel>
+          <TextBlock Grid.Column="1" Text="Review in Preview, then Apply to the scope chosen in step 2." Style="{StaticResource Hint}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,14,0" TextTrimming="CharacterEllipsis"/>
+          <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <Button x:Name="Preview" Content="Preview drawing" MinWidth="136" Padding="14,9" ToolTip="Preview requires an open drawing. For a captured batch from Document Manager, use Apply directly. (Ctrl+P)"/>
+            <Button x:Name="Apply" Content="Apply (Open drawing)" ToolTip="Apply colors to the chosen scope (Ctrl+Enter or F9)" Style="{StaticResource Primary}" MinWidth="210" Padding="16,9" Margin="0" FontSize="13"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- Busy overlay: shown while the workspace is disabled by a running operation -->
+    <Grid Grid.Row="1" IsHitTestVisible="True">
+      <Grid.Style><Style TargetType="Grid"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsEnabled,ElementName=Editor}" Value="False"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Grid.Style>
+      <Border Background="#33000000"/>
+      <Border Style="{StaticResource Card}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="22,16" MinWidth="320" TextElement.Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Window}}">
+        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.25"/></Border.Effect>
+        <StackPanel>
+          <TextBlock Text="Working with Tekla…" FontSize="14" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding Text,ElementName=Status}" Style="{StaticResource Hint}" MaxWidth="460" Margin="0,6,0,12"/>
+          <ProgressBar IsIndeterminate="True" Height="4" Foreground="#0B5FD9" Background="#260B5FD9" BorderThickness="0"/>
+          <TextBlock Text="Drawings may open and close on their own. Press Esc to cancel." Style="{StaticResource Hint}" Margin="0,10,0,0"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ═════════ Status bar (stays active while busy) ═════════ -->
+    <Border Grid.Row="2" Background="#0B1F2A">
+      <DockPanel Margin="16,0">
+        <Button x:Name="Cancel" DockPanel.Dock="Right" Content="Cancel" Visibility="Collapsed" Style="{StaticResource OnDark}" Padding="10,1" Margin="8,3,0,3"/>
+        <ProgressBar x:Name="Progress" DockPanel.Dock="Right" Width="140" Height="4" Margin="8,0" Visibility="Collapsed" IsIndeterminate="True" Foreground="#3FA2E8" Background="#1B3542" BorderThickness="0"/>
+        <TextBlock x:Name="Status" Text="Ready" Foreground="#C9DAE5" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>
